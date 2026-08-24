@@ -1093,3 +1093,15 @@ Current PR head SHA: LIVE_GITHUB_REQUIRED
 Claim level: narrowing records correction only; no implementation authority; H7B work waits for owner authorization on #154
 Automatic continuation: NO
 ```
+
+```text
+Phase: COSST 2026-08-24 reconciliation (records + expiry gate)
+Lane: Control / Infrastructure
+Date: 2026-08-24
+Branch: cosst-2026-08-24-reconciliation
+Phase issue: #154 (open intake; owner canonical decision record PENDING — every evidence_id uses the literal placeholder issue-154-comment-PENDING until patched before review)
+Scope: state snapshot refresh from fresh live reads (main 85d2f268; quiescent lifecycle; evidence path fixed); PAC-0001..PAC-0004 new-file closures retiring live-but-expired PA-0001/PA-0002/PA-0018/PA-0029 with no re-issue; PA-0027 instance-only ratification record; check_pa_expiry.py + tests wired as the pa-expiry control gate; CODEOWNERS /.github/workflows/ owner-review rule.
+Current PR head SHA: LIVE_GITHUB_REQUIRED
+Claim level: records reconciliation and one additive hygiene gate only; no implementation authority created; PR stays DRAFT pending the owner decision record, placeholder patch, independent red-team leg, and owner review
+Automatic continuation: NO
+```

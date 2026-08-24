@@ -11,6 +11,10 @@
 /CONTRIBUTING.md                      @Zest-LeadGen
 /docs/project-control/INCIDENT_RESPONSE_AND_VULNERABILITY_TRIAGE_POLICY.md @Zest-LeadGen
 /.github/                             @Zest-LeadGen
+# COSST 2026-08-24 owner decision (4), record issue-154-comment-PENDING
+# (placeholder; patched before review): CI workflow definitions require
+# owner review explicitly, not only via the /.github/ and catch-all rules.
+/.github/workflows/                   @Zest-LeadGen
 /scripts/control/                     @Zest-LeadGen
 /scripts/continuity/                  @Zest-LeadGen
 /apps/mobile/                         @Zest-LeadGen

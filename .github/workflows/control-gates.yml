@@ -78,6 +78,21 @@ jobs:
       - name: Contract-consumption live digest check
         run: python3 scripts/control/check_contract_consumption.py --live
 
+  pa-expiry:
+    # COSST 2026-08-24 remediation: fail CI whenever a live (non-revoked)
+    # authorization record is past expiry with no closure record. The wall
+    # already denies USING an expired record; this gate stops expired-live
+    # records from silently accumulating at all.
+    name: pa-expiry
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Authorization expiry sweep
+        run: python3 scripts/control/check_pa_expiry.py
+
   control-script-tests:
     name: control-script-tests
     runs-on: ubuntu-latest
@@ -91,6 +106,9 @@ jobs:
       - name: Manifest-pin checker adversarial suite
         if: always()
         run: python3 scripts/control/tests/test_manifest_pins.py
+      - name: PA-expiry checker adversarial suite
+        if: always()
+        run: python3 scripts/control/tests/test_pa_expiry.py
 
   phase-authorization-from-main:
     # R-STRESS-002 defense: a PR can edit the checkers in its own tree, so the
@@ -156,7 +174,7 @@ jobs:
     name: contractoros-control-gates
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: [policy-validators, pr-contract, contract-consumption, control-script-tests, continuity-tests, red-team-marker, phase-authorization, phase-authorization-from-main]
+    needs: [policy-validators, pr-contract, contract-consumption, pa-expiry, control-script-tests, continuity-tests, red-team-marker, phase-authorization, phase-authorization-from-main]
     if: always()
     steps:
       - name: Aggregate gate
@@ -164,12 +182,13 @@ jobs:
           echo "policy-validators:    ${{ needs.policy-validators.result }}"
           echo "pr-contract:          ${{ needs.pr-contract.result }}"
           echo "contract-consumption: ${{ needs.contract-consumption.result }}"
+          echo "pa-expiry:            ${{ needs.pa-expiry.result }}"
           echo "control-script-tests: ${{ needs.control-script-tests.result }}"
           echo "continuity-tests:     ${{ needs.continuity-tests.result }}"
           echo "red-team-marker:      ${{ needs.red-team-marker.result }}"
           echo "phase-authorization:  ${{ needs.phase-authorization.result }}"
           echo "phase-authorization-from-main: ${{ needs.phase-authorization-from-main.result }}"
-          for r in "${{ needs.policy-validators.result }}" "${{ needs.contract-consumption.result }}" "${{ needs.control-script-tests.result }}" "${{ needs.continuity-tests.result }}"; do
+          for r in "${{ needs.policy-validators.result }}" "${{ needs.contract-consumption.result }}" "${{ needs.pa-expiry.result }}" "${{ needs.control-script-tests.result }}" "${{ needs.continuity-tests.result }}"; do
             [ "$r" = "success" ] || { echo "AGGREGATE: FAIL (core job $r)"; exit 1; }
           done
           if [ "${{ github.event_name }}" = "pull_request" ]; then

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "record_kind": "authorization_closure",
+  "closure_id": "PAC-0003",
+  "closes_authorization_id": "PA-0018",
+  "target_issue": 118,
+  "target_expiry": "2026-08-23",
+  "closure_kind": "expired_no_reissue",
+  "repository": "Zest-LeadGen/contractoros-california",
+  "evidence_id": "issue-154-comment-PENDING",
+  "evidence_note": "PLACEHOLDER: the owner's canonical COSST 2026-08-24 decision record on intake issue #154 was not yet posted at authoring time (verified live 2026-08-24T23:46:10Z \u2014 the issue's single comment 5248658991 is a non-authority executor record). The literal placeholder is patched to the real comment ID before review; no comment ID is invented (R4).",
+  "recorded_at": "2026-08-24T23:48:58Z",
+  "closure_note": "PA-0018 (issue #118) reached expiry 2026-08-23 while supersession.revoked=false, leaving a live-but-expired record. Owner COSST 2026-08-24 decision (3): retire with no re-issue. New-file closure because the path wall permits supersession flips only inside a same-issue bootstrap PR and this sweep spans closed issues; the wall never consults this record and an expired PA already fails AUTHORIZATION_EXPIRED on any use.",
+  "supersession": {
+    "supersedes": [
+      "PA-0018"
+    ],
+    "revoked": true,
+    "revocation_evidence": "PA-0018 retired by expiry-sweep closure PAC-0003 under the owner COSST 2026-08-24 decision record issue-154-comment-PENDING (placeholder; patched before review); expiry 2026-08-23 passed with no re-issue."
+  }
+}

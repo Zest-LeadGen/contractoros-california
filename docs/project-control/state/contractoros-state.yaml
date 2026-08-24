@@ -1,50 +1,53 @@
 {
   "schema_version": "1.1.0",
-  "snapshot_semantics": "LAST-VERIFIED OBSERVATION, not self-proof (owner state-semantics directive, issue-70-comment-5244162427, P0-RECON #141): committed state records the most recent live GitHub reads with captured second-precision timestamps; COMMITTED_STATE_IS_NEVER_SELF_PROOF_OF_CURRENT_MAIN=YES; LIVE_CURRENT_MAIN_SOURCE=GITHUB; a committed file cannot contain the SHA of the commit that contains it, so `observed_main_sha` is the controlling record of what was OBSERVED, never of what IS. Legacy key `current_main_sha` persists solely as a compatibility alias required by scripts/continuity/red_team_continuity.py until its separately authorized parser update; it carries observation semantics, not self-proof. Fuller parser disclosure (Opus 5 round-1): that parser also exact-matches the OLD snapshot_semantics literal ('observed_snapshot_requires_live_verification') and requires a linked_pr object plus specific lifecycle values on its canonical-validation path; the committed state satisfied none of those before this change either (pre-existing divergence, checker outcome unchanged) \u2014 full reconciliation belongs to the parser's typed-schema phase. Timestamps are captured at read time, never rounded, projected, or written in advance (R-STRESS-005).",
-  "observed_main_sha": "45a55db0f19870ba5affebbf7610160c7f6f09b0",
-  "current_main_sha": "45a55db0f19870ba5affebbf7610160c7f6f09b0",
-  "snapshot_generated_at": "2026-08-11T01:07:18Z",
-  "snapshot_expires_at": "2026-08-18T01:07:18Z",
+  "snapshot_semantics": "LAST-VERIFIED OBSERVATION, not self-proof (owner state-semantics directive, issue-70-comment-5244162427, P0-RECON #141): committed state records the most recent live GitHub reads with captured second-precision timestamps; COMMITTED_STATE_IS_NEVER_SELF_PROOF_OF_CURRENT_MAIN=YES; LIVE_CURRENT_MAIN_SOURCE=GITHUB; a committed file cannot contain the SHA of the commit that contains it, so `observed_main_sha` is the controlling record of what was OBSERVED, never of what IS. Legacy key `current_main_sha` persists solely as a compatibility alias required by scripts/continuity/red_team_continuity.py until its separately authorized parser update; it carries observation semantics, not self-proof. Fuller parser disclosure (Opus 5 round-1): that parser also exact-matches the OLD snapshot_semantics literal ('observed_snapshot_requires_live_verification') and requires a linked_pr object plus specific lifecycle values on its canonical-validation path; the committed state satisfied none of those before this change either (pre-existing divergence, checker outcome unchanged) — full reconciliation belongs to the parser's typed-schema phase. Timestamps are captured at read time, never rounded, projected, or written in advance (R-STRESS-005).",
+  "observed_main_sha": "85d2f268743e4a9689656eca7911a99d431f660e",
+  "current_main_sha": "85d2f268743e4a9689656eca7911a99d431f660e",
+  "snapshot_generated_at": "2026-08-24T23:48:03Z",
+  "snapshot_expires_at": "2026-08-31T23:48:03Z",
   "source_queries": [
-    "gh api repos/Zest-LeadGen/contractoros-california/branches/main -q .commit.sha",
-    "gh api repos/Zest-LeadGen/contractoros-california/issues/comments/5247864634"
+    "GitHub MCP list_commits Zest-LeadGen/contractoros-california sha=main perPage=1 (head 85d2f268 = PR #155 merge, committed 2026-08-11T01:51:46Z; gh CLI unavailable in this execution environment; read bracketed 2026-08-24T23:47:57Z..23:48:03Z, timestamp captured immediately after the read)",
+    "GitHub MCP issue_read Zest-LeadGen/contractoros-california issue=154 get + get_comments (state open; single comment 5248658991 is a non-authority executor Toolchain Watch record — the owner canonical COSST decision record is NOT yet posted; read 2026-08-24T23:46:10Z)"
   ],
-  "active_gate": "PA-0027 revocation records PR (PA-0029 carrier on closed issue #137, narrowing only) under owner comments issue-137-comment-5247864634 + issue-70-comment-5247850538. H7B status determinations rest with the owner on intake issue #154; no determination is recorded here.",
+  "active_gate": "COSST 2026-08-24 reconciliation records PR (DRAFT) under the owner's in-session decisions whose canonical on-platform decision record on intake issue #154 is PENDING — every evidence_id it cites uses the literal placeholder issue-154-comment-PENDING until the owner posts that comment and the IDs are patched before review (R4: in-session words create no durable mutation authority). The PA-0027 revocation gate this snapshot previously asserted as in-review is MERGED: PR #155 is main's observed head. No merged gate is asserted as in-review here.",
   "linked_issue": {
-    "number": 137,
-    "state": "closed"
+    "number": 154,
+    "state": "open"
   },
   "linked_pr": null,
-  "lifecycle_state": "pa0027_revocation_in_review",
+  "lifecycle_state": "pa0027_revocation_merged_pending_owner_h7b_authorization",
   "paused_phases": [
     "Phase 4I",
     "Phase 4K-9 and downstream"
   ],
   "completed_prior_phase": {
-    "phase": "H7A authority-chain reconciliation records (PA-0028)",
-    "issue_number": 70,
-    "issue_state": "open_decision_issue",
-    "pr_number": 153,
+    "phase": "PA-0027 revocation records (PA-0029 carrier on closed issue #137, narrowing only)",
+    "issue_number": 137,
+    "issue_state": "closed_completed",
+    "pr_number": 155,
     "pr_state": "merged",
-    "merge_sha": "45a55db0f19870ba5affebbf7610160c7f6f09b0"
+    "merge_sha": "85d2f268743e4a9689656eca7911a99d431f660e"
   },
   "blockers": [
     "Product work frozen (T2 carve-out excepted); feature work resumes at H10",
-    "R-DEP-SEC-001: ACCEPTED with dated revisit \u2014 H7A-closeout revisit DONE 2026-08-10T21:50:48Z (unchanged); next revisit at H7B intake",
-    "CRM/user-account work waits for H10 (5228512217)"
+    "R-DEP-SEC-001: ACCEPTED with dated revisit — H7A-closeout revisit DONE 2026-08-10T21:50:48Z (unchanged); next revisit at H7B intake",
+    "CRM/user-account work waits for H10 (5228512217)",
+    "Owner canonical COSST 2026-08-24 decision record on #154 PENDING — the reconciliation PR stays DRAFT and its issue-154-comment-PENDING placeholders must be patched to the real comment ID before review",
+    "PA-0022 (issue #141), PA-0024 (issue #144), PA-0028 (issue #70) are live with expiry 2026-08-24: from 2026-08-25 the pa-expiry gate will fail until the owner retires them (closure records) or re-issues — routed to the owner with the pending decision record"
   ],
   "resolved_blockers": [
-    "PVR-ENABLE: CLOSED 2026-08-10 \u2014 private vulnerability reporting enabled by owner authorization issue-137-comment-5244162677; executed by owner with immediate read-back; captured executor re-verification reads enabled:true at 2026-08-10T18:16:25Z and 2026-08-10T18:35:35Z",
-    "L-1: CLOSED 2026-08-10 for secret scanning + push protection \u2014 owner authorization issue-137-comment-5245204102, owner-run enable with read-back enabled/enabled, durable evidence issue-137-comment-5245222558; narrowed residual: executor cannot independently re-read the admin-only settings surface"
+    "PVR-ENABLE: CLOSED 2026-08-10 — private vulnerability reporting enabled by owner authorization issue-137-comment-5244162677; executed by owner with immediate read-back; captured executor re-verification reads enabled:true at 2026-08-10T18:16:25Z and 2026-08-10T18:35:35Z",
+    "L-1: CLOSED 2026-08-10 for secret scanning + push protection — owner authorization issue-137-comment-5245204102, owner-run enable with read-back enabled/enabled, durable evidence issue-137-comment-5245222558",
+    "PA-0027 live residual: CLOSED 2026-08-11 — revoked by the PA-0029 carrier (PR #155 merged 2026-08-11T01:51:46Z at 85d2f268)"
   ],
-  "next_authorized_planning_target": "PA-0027 revocation merge; then owner H7B authorization on intake issue #154 (parent #66), then H8 intake carrying the owner's governed-automation decision",
+  "next_authorized_planning_target": "Owner posts the canonical COSST 2026-08-24 decision record on intake issue #154; the reconciliation PR patches its placeholders, takes the independent red-team leg and owner review; then owner H7B authorization on #154 (parent #66), then H8 intake carrying the owner's governed-automation decision",
   "documentation_scope": "public_safe",
   "evidence_timestamps": {
-    "github_verified_at": "2026-08-11T01:07:18Z",
-    "state_recorded_on": "2026-08-11"
+    "github_verified_at": "2026-08-24T23:48:03Z",
+    "state_recorded_on": "2026-08-24"
   },
   "evidence_identifiers": [
-    "observed-main:45a55db0f19870ba5affebbf7610160c7f6f09b0:pr-153-merged-by-owner-2026-08-11T01:04:20Z",
+    "observed-main:85d2f268743e4a9689656eca7911a99d431f660e:pr-155-merged-2026-08-11T01:51:46Z:read-2026-08-24T23:48:03Z",
     "owner-decisions:issue-70-comment-5244162427:2026-08-10T18:15:23Z:decisions-1-4",
     "pvr:enabled-true:owner-executed:captured-reads-2026-08-10T18:16:25Z+18:35:35Z:authorization-5244162677",
     "required-contexts:aggregate+web-ci+mobile-ci:enforcing-since-2026-08-10T04:21Z",
@@ -56,9 +59,14 @@
     "h7a5:merged:closeout+rt-h0-2.2.0-schema-conforming:opus-three-rounds",
     "h7a-c0:pa-0027-preauthorization:anchored-to-comment-5238006617 (owner option-b + h8-asap intent are IN-SESSION words, recorded in DECISION_LOG with the R-PROV-001 not-load-bearing qualifier, no on-platform anchor)",
     "authority-chain-reconciliation:issue-70-comment-5247694567:2026-08-11T00:37:43Z:defect-acknowledged+R1-R4+records-pr-authorized",
-    "h7a-result:TECHNICALLY_DELIVERED_WITH_AUTHORITY_CHAIN_DEFECT:evidence/H7A_CLOSEOUT_ACCURACY_AMENDMENT.md",
+    "h7a-result:TECHNICALLY_DELIVERED_WITH_AUTHORITY_CHAIN_DEFECT:docs/project-control/evidence/H7A_CLOSEOUT_ACCURACY_AMENDMENT.md",
     "pa0027-revocation:owner-decision-5247850538+carrier-authorization-5247864634:revoke-now-over-expiry",
-    "pr-153:merged-by-owner-2026-08-11T01:04:20Z:opus-zero-drift-confirmed-82d2c35-to-45a55db"
+    "pr-153:merged-by-owner-2026-08-11T01:04:20Z:opus-zero-drift-confirmed-82d2c35-to-45a55db",
+    "pr-155:merged-2026-08-11T01:51:46Z:pa0027-supersession-flip-executed",
+    "cosst-2026-08-24:owner-decision-record:issue-154-comment-PENDING (placeholder — owner comment not yet posted at snapshot time; patched to the real comment ID before review)",
+    "cosst-2026-08-24:expiry-sweep:PA-0001+PA-0002+PA-0018+PA-0029:closure-records-no-reissue:PAC-0001..PAC-0004",
+    "cosst-2026-08-24:pa0027-cure:instance-only-ratification:issue-154-comment-PENDING",
+    "toolchain-watch:issue-154-comment-5248658991:2026-08-11T03:30:47Z:non-authority-executor-record"
   ],
   "public_private_references": {
     "public": [

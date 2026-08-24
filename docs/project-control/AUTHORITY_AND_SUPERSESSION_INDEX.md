@@ -255,3 +255,39 @@ FAIL_IF: AUTHORITY_SOURCE_ISSUE=CLOSED AND PA_CREATES_NEW_MUTATION_SCOPE AND NO_
 |---|---|---|
 | PA-0027 live residual (disclosed 2026-08-11: revoked=false until 2026-08-24, machine-resolvable for closed issue #137) | REVOKED: supersession flip executed by the PA-0029 carrier under the owner's revoke-now decision; residual window closed 13 days before natural expiry | issue-70-comment-5247850538 (decision); issue-137-comment-5247864634 (carrier authorization); PA-0029 |
 | PA-0029 carrier record on closed issue #137 | NARROWING_ONLY per R1; expiry 2026-08-12 so no long-lived authorization survives on a closed issue; its existence is the wall-mandated mechanism for the flip, not new phase authority | issue-137-comment-5247864634 |
+
+## COSST 2026-08-24 Reconciliation — Owner Decision Record PENDING (documentation scope)
+
+Recorded under the owner's COSST 2026-08-24 in-session decisions, whose canonical on-platform decision record is an owner comment on intake issue #154 that was NOT YET POSTED at authoring time (verified live 2026-08-24T23:46:10Z: the issue's single comment `5248658991` is a non-authority executor Toolchain Watch record). Per R4, in-session words create no durable mutation authority: every evidence_id in this PR's records therefore carries the literal placeholder `issue-154-comment-PENDING`, the carrying PR stays DRAFT, and the placeholder is patched to the real comment ID before review. No comment ID is invented. If the owner's posted record differs from what is recorded here, the posted record controls and these sections must be corrected before merge.
+
+```text
+COSST_AUDIT_DATE=2026-08-24
+OWNER_DECISION_RECORD=issue-154-comment-PENDING # placeholder, patched before review
+DECISION_1=GOVERNANCE_SCHEMA_WIDENED_TO_1.2.0_IN_GOVERNANCE_REPO # separate lane, NOT this PR's scope
+DECISION_2=PA-0027_AUTHORITY_SEQUENCE_AND_PR151_PR152_CONTENT_RETROACTIVELY_RATIFIED_INSTANCE_ONLY
+DECISION_3=EXPIRED_LIVE_PA_SWEEP_CLOSURES_PLUS_CI_EXPIRY_GATE
+DECISION_4=CODEOWNERS_OWNER_REVIEW_RULE_FOR_GITHUB_WORKFLOWS
+MERGE_ELIGIBLE=NO_UNTIL_PLACEHOLDERS_PATCHED_RED_TEAM_LEG_AND_OWNER_REVIEW
+AUTOMATIC_CONTINUATION=NO
+```
+
+## PA-0027 Authority-Sequence Instance Ratification — 2026-08-24 (documentation scope)
+
+Owner COSST decision (2), evidence `issue-154-comment-PENDING` (placeholder as above): the PA-0027 closed-issue authority sequence and the content delivered by PRs #151 and #152 are retroactively RATIFIED as an INSTANCE-ONLY cure. This is a present owner decision about those two merged instances; it does not and cannot retroactively manufacture the missing prior mutation authority as a process matter, and it cures no class: preventive rules R1–R4 (issue-70-comment-5247694567) remain fully binding on every future phase, the AUTHORITY_DEFECTIVE classification of the process remains preserved history, and the routed machine-check requirement (PA_EVIDENCE_ISSUE_STATE_MUST_BE_LIVE_AND_AUTHORITY_COMPATIBLE_AT_VALIDATION_TIME) remains routed. H7A_RESULT stays TECHNICALLY_DELIVERED_WITH_AUTHORITY_CHAIN_DEFECT (docs/project-control/evidence/H7A_CLOSEOUT_ACCURACY_AMENDMENT.md); this ratification is additive disposition, not an edit of any historical record.
+
+| Earlier record or claim | Current disposition | Controlling record |
+|---|---|---|
+| PA-0027 authority sequence AUTHORITY_DEFECTIVE with results retained-by-owner-now (README instance only) | RATIFIED as instance-only cure covering the PA-0027 sequence and PRs #151–#152 content; defect history preserved; R1–R4 and the routed machine check unaffected; no class cure | Owner COSST decision (2), issue-154-comment-PENDING (placeholder; patched before review) |
+
+## Expired-Authorization Sweep Closures — 2026-08-24 (documentation scope)
+
+Owner COSST decision (3), evidence `issue-154-comment-PENDING` (placeholder as above): the four live-but-expired authorization records are retired by NEW-FILE closure records in docs/project-control/authorization-closures/ (PAC-0001..PAC-0004), with no re-issue. New files rather than in-record supersession flips because the path wall permits a flip only inside a same-issue bootstrap PR and this sweep spans four closed issues; historical PA records stay byte-unmodified. The closures create and remove no authority — an expired PA already fails the wall's AUTHORIZATION_EXPIRED rule on any use; they satisfy the new expiry gate (scripts/control/check_pa_expiry.py), which fails CI whenever a live PA is past expiry with no closure record.
+
+| Earlier record or claim | Current disposition | Controlling record |
+|---|---|---|
+| PA-0001 (issue #111, expiry 2026-08-16, revoked=false) | RETIRED, no re-issue | PAC-0001; owner COSST decision (3), issue-154-comment-PENDING |
+| PA-0002 (issue #113, expiry 2026-08-16, revoked=false) | RETIRED, no re-issue | PAC-0002; owner COSST decision (3), issue-154-comment-PENDING |
+| PA-0018 (issue #118, expiry 2026-08-23, revoked=false) | RETIRED, no re-issue | PAC-0003; owner COSST decision (3), issue-154-comment-PENDING |
+| PA-0029 (issue #137, expiry 2026-08-12, revoked=false; carrier duty discharged at PR #155) | RETIRED, no re-issue | PAC-0004; owner COSST decision (3), issue-154-comment-PENDING |
+
+Disclosed, not absorbed: PA-0022 (issue #141), PA-0024 (issue #144), and PA-0028 (issue #70) are live with expiry 2026-08-24 — inside the wall's `today > expiry` rule they are not yet expired on the audit date, so they are OUTSIDE the owner's decision (3) scope and are NOT retired here. From 2026-08-25 the new expiry gate will fail on them until the owner either retires them with closure records or re-issues; routed to the owner alongside the pending decision record.
