@@ -115,4 +115,4 @@ Trigger categories: ARCHITECTURE_THRESHOLD
 Lane eligibility: NOT_AUTOMATION_ELIGIBLE
 Human approval required: YES
 Auto-merge eligible: NO
-Rationale: Authorization-surface records, a new required control gate, control-workflow wiring, and CODEOWNERS change under a pending owner decision record; owner review is mandatory and the PR stays draft until the record exists.
+Rationale: Authorization-surface records, a new required control gate, control-workflow wiring, and a CODEOWNERS change under a pending owner decision record; owner review is mandatory and the PR stays draft until the record exists.
